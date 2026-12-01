@@ -1,46 +1,66 @@
 # Technical Plan
 
-## Workflow
-1. Define behaviour and labelling rules.
-2. Generate a small pilot with Invent a Dataset.
-3. Manually inspect and validate the pilot.
-4. Refine with Adaptive Data.
-5. Expand only after pilot quality is acceptable.
-6. Deduplicate and create train/validation/test splits.
-7. Inspect distributions and coverage with Visualize.
-8. Confirm a trainable base model in AutoScientist.
-9. Run pilot training.
-10. Compare base and adapted models on held-out data.
-11. Adjust the recipe using validation results.
-12. Run final training and export.
-13. Publish model documentation and weights where permitted.
+## Proposed architecture
+1. Input layer: accept text and platform-supported image uploads; validate type, size, and readability.
+2. Task classifier: identify text, image understanding, OCR, object detection, or mixed tasks.
+3. Difficulty estimator: assign Easy, Medium, or Hard using documented features and calibrated rules/model.
+4. Preference parser: identify Quick, Balanced, or Deep independently from difficulty.
+5. Adaptive controller: select the least expensive suitable path and define an escalation condition.
+6. Specialised components:
+   - Text model for language and Python tasks.
+   - Vision-language model for image questions and visual interpretation.
+   - OCR engine for text extraction.
+   - Object detector for object labels and locations.
+7. Response layer: combine outputs, follow requested depth, and avoid unsupported claims.
+8. Evaluation/logging: record route, component, confidence/quality signal, latency, and cost without exposing hidden chain-of-thought.
+
+Component choices remain provisional until platform support, licences, hardware, and benchmark results are checked. Avoid separate components when one verified component handles the task adequately.
+
+## Routing policy
+- Easy tasks use a lightweight path when evaluation shows acceptable quality.
+- Medium tasks use the standard suitable component or a small sequence of components.
+- Hard tasks receive more capable processing or staged verification.
+- Quick/Balanced/Deep controls answer presentation depth, not permission to reduce correctness.
+- Escalate when confidence is low, output validation fails, or the task requires a capability unavailable in the selected path.
+- If a capability is unsupported, explain the limitation rather than fabricating an answer.
 
 ## Baselines
-- Original base model.
-- Adapted model.
-- Optional rule-based response-depth baseline.
-- Optional adaptive controller as a separate experiment.
+- B0: one fixed capable path for all tasks.
+- B1: one fixed lightweight path for all tasks.
+- B2: task-type routing without difficulty/preference adaptation.
+- B3: proposed adaptive controller with difficulty, preference, and selective escalation.
 
-## Evaluation
-| Dimension | Measurement |
+## Evaluation metrics
+| Area | Metric |
 |---|---|
-| Correctness | Human rubric or verified expected output |
-| Preference adherence | Quick/Balanced/Deep match |
-| Difficulty handling | Accuracy and suitability by difficulty |
-| Response length | Word or output-token count |
-| Latency | Repeated wall-clock measurements |
-| Cost | Actual platform credits or inference cost |
-| Robustness | Ambiguous, malformed, and edge-case prompts |
+| Text correctness | Human rubric or verified answer |
+| Preference adherence | Quick/Balanced/Deep rubric |
+| Difficulty handling | Correctness and suitability by difficulty |
+| Image understanding | Human-rated answer accuracy |
+| OCR | Character error rate and word error rate |
+| Object detection | Precision, recall, and mAP where labels/boxes exist |
+| Routing | Route accuracy, escalation rate, controller overhead |
+| Performance | Median and p95 latency |
+| Cost | Tokens, API cost, or actual platform credits |
+| Robustness | Performance on ambiguous, corrupted, and unsupported inputs |
 
 ## Fair comparison
-- Use the same held-out prompts.
-- Keep decoding settings comparable.
-- Do not train or tune on the final test set.
-- Report sample size and scoring method.
-- Include failures and limitations.
-- Do not infer faster inference from fine-tuning. Measure it separately.
+- Run the same held-out inputs through each baseline.
+- Keep model versions and decoding settings controlled.
+- Report sample size, hardware, repetitions, and confidence intervals where feasible.
+- Include controller overhead in end-to-end latency.
+- Keep the final test set isolated.
+- Do not claim speed gains from fine-tuning alone.
+
+## Staged implementation
+Phase 1: text-only labels, dataset, and baseline.
+Phase 2: verify image data and vision model support.
+Phase 3: add image understanding and OCR pilot.
+Phase 4: add object detection if supported and useful.
+Phase 5: implement adaptive routing and escalation.
+Phase 6: evaluate all implemented paths and document results.
 
 ## Experiment log
-| Run | Base model | Dataset version | Recipe | Split | Estimated credits | Actual credits | Outcome |
+| Run | Components | Dataset version | Route policy | Split | Estimate | Actual | Outcome |
 |---|---|---|---|---|---:|---:|---|
-| EXP-001 | TBD | pilot-v0 | TBD | train/val | TBD | TBD | Pending |
+| EXP-001 | TBD | pilot-v0 | fixed baseline | train/val | TBD | TBD | Pending |
