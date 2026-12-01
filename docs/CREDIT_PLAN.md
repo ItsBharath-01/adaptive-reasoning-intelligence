@@ -1,27 +1,29 @@
 # Credit Plan: 1,250 Adaption Credits
 
-This is a provisional spending guardrail. It is not a statement of Adaption's current prices.
+This is a provisional planning cap, not a statement of current platform prices. Image-data and vision-training support must be verified before allocating credits.
 
 | Workstream | Planning cap |
 |---|---:|
-| Pilot dataset experiments | 100 |
-| Main dataset generation | 300 |
-| Refinement and quality improvement | 200 |
-| AutoScientist pilot and final training | 450 |
-| Final targeted improvements | 100 |
+| Text pilot dataset | 100 |
+| Main text dataset | 250 |
+| Refinement and quality improvement | 150 |
+| Image/OCR/object-detection pilot, only if supported | 150 |
+| AutoScientist pilot and final training | 400 |
+| Targeted improvements | 100 |
 | Reserve | 100 |
 | Total | 1,250 |
 
 ## Approval rules
 - Inspect the platform estimate before every generation, refinement, or training action.
 - Record estimated and actual usage.
-- Hosted Responses API prices are not dataset-generation or training prices.
-- Do not assume a hosted inference model is trainable in AutoScientist.
-- Stop and re-plan if an action exceeds its workstream cap.
-- Preserve the 100-credit reserve until the final training plan is known.
-- A pilot target of about 50 examples is conditional on the displayed estimate fitting the pilot cap.
+- Do not spend image-pilot credits until supported image format, model compatibility, and evaluation method are confirmed.
+- Do not assume hosted inference pricing equals dataset-generation or training pricing.
+- Do not assume every hosted model is trainable.
+- Stop and re-plan if an operation exceeds its workstream cap.
+- Preserve the reserve until the final experiment plan is approved.
+- Start with a small text pilot. A 50-example target is conditional on the displayed estimate fitting the cap.
 
 ## Spend log
-| Date | Operation | Dataset/model | Estimate | Actual | Approved by | Notes |
+| Date | Operation | Dataset/model | Estimate | Actual | Approval | Notes |
 |---|---|---|---:|---:|---|---|
 | | | | | | | |
