@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.ipynb_checkpoints/
+data/raw/
+data/private/
+artifacts/checkpoints/
+*.safetensors
+*.gguf
+*.bin
