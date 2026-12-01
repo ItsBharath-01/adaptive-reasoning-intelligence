@@ -1,0 +1,21 @@
+Issue ID,Epic,Title,Labels,Milestone,Priority,Status
+ARI-01,E1,Define project charter and scope,"epic:e1,priority:p0",Scope & Design,P0,Todo
+ARI-02,E1,Define difficulty and preference labels,"epic:e1,priority:p0",Dataset,P0,Todo
+ARI-03,E2,Define dataset schema,"epic:e2,priority:p0",Dataset,P0,Todo
+ARI-04,E2,Generate a small pilot dataset,"epic:e2,priority:p0",Dataset,P0,Todo
+ARI-05,E2,Review pilot dataset quality,"epic:e2,priority:p0",Dataset,P0,Todo
+ARI-06,E2,Expand and balance the dataset,"epic:e2,priority:p1",Dataset,P1,Todo
+ARI-07,E2,Refine dataset with Adaptive Data,"epic:e2,priority:p1",Dataset,P1,Todo
+ARI-08,E2,Deduplicate and split dataset,"epic:e2,priority:p0",Dataset,P0,Todo
+ARI-09,E3,Analyze dataset with Visualize,"epic:e3,priority:p1",Analysis,P1,Todo
+ARI-10,E4,Confirm AutoScientist-supported base model,"epic:e4,priority:p0",Training,P0,Todo
+ARI-11,E4,Define measurable training objective,"epic:e4,priority:p0",Training,P0,Todo
+ARI-12,E4,Run pilot AutoScientist training,"epic:e4,priority:p0",Training,P0,Todo
+ARI-13,E4,Run final model customization,"epic:e4,priority:p0",Training,P0,Todo
+ARI-14,E5,Prepare held-out evaluation set,"epic:e5,priority:p0",Evaluation,P0,Todo
+ARI-15,E5,Compare base and adapted models,"epic:e5,priority:p0",Evaluation,P0,Todo
+ARI-16,E5,Test ambiguity and response-depth robustness,"epic:e5,priority:p1",Evaluation,P1,Todo
+ARI-17,E6,Prepare model and dataset documentation,"epic:e6,priority:p0",Release,P0,Todo
+ARI-18,E6,Publish open weights on Hugging Face,"epic:e6,priority:p0",Release,P0,Todo
+ARI-19,E6,Publish model on Kaggle,"epic:e6,priority:p0",Release,P0,Todo
+ARI-20,E6,Prepare hackathon demo and evidence,"epic:e6,priority:p0",Release,P0,Todo
